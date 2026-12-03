@@ -8,6 +8,9 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Google Ads (AW-18610537773) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18610537773"></script>
+<script>gtag('config', 'AW-18610537773');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hypeverse Marketing | Affordable websites for Malaysian small businesses</title>
@@ -449,6 +452,7 @@ document.addEventListener('click',function(e){
   if(h.indexOf('https://wa.me/')===0){
     var isQuote=a.id==='qsend';
     gtag('event','generate_lead',{method:'whatsapp',link_location:where,quote_builder:isQuote});
+    gtag('event','conversion',{send_to:'AW-18610537773/UeQPCN78mMQdEK2KmapF'});
     dataLayer.push({event:'whatsapp_click',link_location:where,quote_builder:isQuote});
   }else if(h.indexOf('mailto:')===0){
     gtag('event','contact',{method:'email',link_location:where});
