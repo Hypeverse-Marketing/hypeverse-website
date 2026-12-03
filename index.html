@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (GTM-KMFTL38J) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KMFTL38J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hypeverse Marketing | Affordable websites for Malaysian small businesses</title>
@@ -433,6 +440,21 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if
 try{const s=localStorage.getItem('hv-lang');if(T[s])L=s}catch(_){}
 render();
 }
+</script>
+<script>
+// Conversion tracking: WhatsApp clicks and email clicks
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'';var where=a.id||(a.closest('section,header,footer')||{}).id||'page';
+  if(h.indexOf('https://wa.me/')===0){
+    var isQuote=a.id==='qsend';
+    gtag('event','generate_lead',{method:'whatsapp',link_location:where,quote_builder:isQuote});
+    dataLayer.push({event:'whatsapp_click',link_location:where,quote_builder:isQuote});
+  }else if(h.indexOf('mailto:')===0){
+    gtag('event','contact',{method:'email',link_location:where});
+    dataLayer.push({event:'email_click',link_location:where});
+  }
+},true);
 </script>
 </body>
 </html>
