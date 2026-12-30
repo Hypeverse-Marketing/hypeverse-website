@@ -6,3 +6,5 @@ Static one-page site for Hypeverse Marketing (SA0631885-H), Kuala Lumpur.
 - `assets/`: logo files, favicon and social share image
 
 No build step. On Netlify: build command empty, publish directory `.` (root).
+
+- `demo/`: sample sites for a made-up bakery (Roti Bloom), one per package, plus a comparison page at `/demo/`. Marked as samples and set to noindex. WhatsApp buttons there show a preview instead of messaging anyone.

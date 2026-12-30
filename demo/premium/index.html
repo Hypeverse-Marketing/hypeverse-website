@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roti Bloom Bakehouse | Sample Premium website by Hypeverse</title>
+<meta name="description" content="Sample 10-page, 3-language website with WhatsApp ordering for a made-up bakery, showing the Hypeverse Premium package.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/demo/shared.css">
+<style>
+header.top{position:sticky;top:var(--bar,0px);z-index:30;background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:10px 16px;padding:12px max(4vw,18px);max-width:1280px;margin:0 auto}
+.logo{font:700 23px Fraunces,"Noto Serif SC",serif;color:var(--brown);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo i{color:var(--pandan)}
+.links{display:flex;gap:4px 14px;flex-wrap:wrap;font-weight:600;font-size:14.5px;justify-content:flex-end}
+.links a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.links a[aria-current=page]{border-color:var(--pandan);color:var(--pandan)}
+.burger{display:none;border:2px solid var(--brown);background:transparent;color:var(--brown);border-radius:12px;min-height:40px;padding:0 12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.cartbtn{position:relative;border:0;background:var(--brown);color:#fff;border-radius:999px;min-height:40px;padding:0 14px;font:600 14.5px Inter,"Noto Sans SC",sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.cartbtn em{font-style:normal;background:var(--gold);color:var(--brown);border-radius:999px;padding:0 7px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1 i{color:var(--pandan);font-style:italic}
+.hero .stack{position:relative;aspect-ratio:1}
+.hero .stack .ph{position:absolute;border-radius:26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.strip{display:flex;gap:10px 28px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin-top:20px}
+.strip span::before{content:"✓ ";color:var(--pandan);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column}
+.card h3{font-size:19px;margin:14px 0 4px}.card p{font-size:14.5px;color:var(--muted);margin:0 0 12px;flex:1}
+.price{font-weight:700;color:var(--pandan);font-size:17px}
+.add{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--brown);border-radius:999px;overflow:hidden}
+.qty button{border:0;background:transparent;color:var(--brown);width:36px;height:36px;font:700 18px Inter;cursor:pointer}
+.qty b{min-width:22px;text-align:center}
+.small{min-height:40px;padding:6px 14px;font-size:14.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.filters button{border:2px solid var(--brown);background:transparent;color:var(--brown);border-radius:999px;padding:6px 14px;font:600 14px Inter,"Noto Sans SC",sans-serif;cursor:pointer;min-height:38px}
+.filters button[aria-pressed=true]{background:var(--brown);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+form label{display:block;font-weight:600;margin-bottom:14px}
+form input,form textarea,form select{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px Inter,"Noto Sans SC",sans-serif;background:#fff;color:var(--ink)}
+.radios{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.radios label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;font-weight:600;cursor:pointer}
+.radios input{width:auto;margin:0}
+.lines div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font:700 22px Fraunces,serif;color:var(--brown);margin:14px 0}
+.band-red{background:linear-gradient(135deg,#b3261e,#7f1712);color:#fff3e0}
+.band-red h1,.band-red h2,.band-red h3{color:#ffe0a3}
+.band-red .lead{color:#ffe9d0}
+.band-red .card{background:#fff8ef;color:var(--ink)}
+.band-red .card h3{color:var(--brown)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat .n{font:700 34px Fraunces,serif;color:var(--pandan)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gal .ph{aspect-ratio:1}.gal .ph:nth-child(5n+1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer;font-size:17px}details p{margin:10px 0 0;color:var(--muted)}
+.hours{list-style:none;padding:0;margin:0 0 18px}.hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brown);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.foot a{display:block;text-decoration:none;margin:4px 0}
+@media (max-width:1060px){.burger{display:inline-block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);flex-direction:column;padding:10px max(4vw,18px) 18px;border-bottom:1px solid var(--line);font-size:17px}.links.open{display:flex}.links a{padding:8px 0}}
+@media (max-width:820px){.hero,.two,.foot{grid-template-columns:1fr}.grid,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .stack{max-width:380px}}
+@media (max-width:560px){.nav{gap:8px}.cartbtn .cl{display:none}.cartbtn{padding:0 10px}.lang-sw button{padding:6px 8px;white-space:nowrap;font-size:13px}.logo{font-size:19px}.burger{padding:0 10px}}
+@media (max-width:480px){.grid,.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-tier="premium">
+<header class="top"><nav class="nav" aria-label="Main">
+  <a class="logo" href="#home">Roti <i>Bloom</i></a>
+  <div class="links" id="links">
+    <a href="#home" data-nav="home" data-t="nHome"></a><a href="#menu" data-nav="menu" data-t="nMenu"></a><a href="#cakes" data-nav="cakes" data-t="nCakes"></a><a href="#cny" data-nav="cny" data-t="nCny"></a><a href="#catering" data-nav="catering" data-t="nCater"></a><a href="#about" data-nav="about" data-t="nAbout"></a><a href="#gallery" data-nav="gallery" data-t="nGal"></a><a href="#faq" data-nav="faq" data-t="nFaq"></a><a href="#contact" data-nav="contact" data-t="nContact"></a>
+  </div>
+  <div class="lang-sw" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ms">BM</button></div>
+  <a class="cartbtn" href="#order" data-nav="order"><span aria-hidden="true">🧺</span><span class="cl" data-t="nOrder"></span> <em id="ccount">0</em></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="links">☰</button>
+</nav></header>
+
+<main>
+<!-- 1 Home -->
+<div data-page="home">
+  <section><div class="wrap hero">
+    <div><h1><span data-t="h1a"></span> <i data-t="h1b"></i></h1><p class="lead" data-t="hP"></p>
+      <div class="ctas"><a class="btn" href="#menu" data-t="shop"></a><a class="btn ghost" href="#cakes" data-t="bookCake"></a></div>
+      <div class="strip"><span data-t="s1"></span><span data-t="s2"></span><span data-t="s3"></span></div></div>
+    <div class="stack" aria-hidden="true">
+      <div class="ph pro" style="--c1:#cfe8c4;--c2:#5f9e5a;inset:0 22% 22% 0;font-size:120px">🎂</div>
+      <div class="ph pro" style="--c1:#ffe7a3;--c2:#e0a43a;inset:48% 0 0 46%;font-size:80px">🥧</div>
+    </div>
+  </div></section>
+  <section style="background:var(--cream2)"><div class="wrap">
+    <h2 data-t="favH"></h2><p class="lead" data-t="favP"></p><div class="grid" id="homeFavs" style="margin-top:22px"></div>
+  </div></section>
+  <section><div class="wrap feat" id="howOrder"></div></section>
+</div>
+
+<!-- 2 Menu / shop -->
+<div data-page="menu" hidden><section><div class="wrap">
+  <h1 data-t="menuH"></h1><p class="lead" data-t="menuP"></p>
+  <div class="filters" id="filters" role="group" aria-label="Category"></div>
+  <div class="grid" id="menuGrid"></div>
+</div></section></div>
+
+<!-- 3 Order / cart -->
+<div data-page="order" hidden><section><div class="wrap two">
+  <div><h1 data-t="oH"></h1><p class="lead" data-t="oP"></p><div class="panel"><div class="lines" id="olines"></div><div class="total"><span data-t="oTotal"></span><span id="ototal"></span></div><a class="btn ghost small" href="#menu" data-t="oMore"></a></div></div>
+  <form class="panel" id="oform">
+    <span style="font-weight:600" data-t="oHow"></span>
+    <div class="radios"><label><input type="radio" name="how" value="pickup" checked><span data-t="oPick"></span></label><label><input type="radio" name="how" value="delivery"><span data-t="oDel"></span></label></div>
+    <label><span data-t="oDate"></span><input type="date" name="date" required></label>
+    <label><span data-t="oName"></span><input name="name" autocomplete="name"></label>
+    <label><span data-t="oNote"></span><textarea name="note" rows="2"></textarea></label>
+    <button class="btn wa" style="width:100%" data-t="oSend"></button>
+  </form>
+</div></section></div>
+
+<!-- 4 Custom cakes booking -->
+<div data-page="cakes" hidden><section><div class="wrap two">
+  <div><h1 data-t="ckH"></h1><p class="lead" data-t="ckP"></p><p data-t="ckP2"></p>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px" id="ckTiles"></div></div>
+  <form class="panel" id="ckform">
+    <label><span data-t="ckFlav"></span><select name="flav" id="ckFlav"></select></label>
+    <label><span data-t="ckSize"></span><select name="size"><option>6" (8 pax) · RM 95</option><option>8" (12 pax) · RM 135</option><option>10" (20 pax) · RM 190</option></select></label>
+    <label><span data-t="ckDate"></span><input type="date" name="date" required></label>
+    <label><span data-t="ckMsg"></span><input name="msg" maxlength="40" data-tp="ckMsgP"></label>
+    <button class="btn wa" style="width:100%" data-t="ckSend"></button>
+    <p class="muted" style="font-size:14px;margin:10px 0 0" data-t="ckNote"></p>
+  </form>
+</div></section></div>
+
+<!-- 5 CNY -->
+<div data-page="cny" hidden><section class="band-red"><div class="wrap">
+  <h1 data-t="cnyH"></h1><p class="lead" data-t="cnyP"></p>
+  <div class="grid" id="cnyGrid" style="margin-top:24px"></div>
+</div></section></div>
+
+<!-- 6 Catering -->
+<div data-page="catering" hidden><section><div class="wrap">
+  <h1 data-t="catH"></h1><p class="lead" data-t="catP"></p>
+  <div class="feat" style="margin:26px 0" id="catFeat"></div>
+  <button class="btn wa" data-wa="cater" data-t="catBtn"></button>
+</div></section></div>
+
+<!-- 7 About -->
+<div data-page="about" hidden><section><div class="wrap two">
+  <div><h1 data-t="abH"></h1><p class="lead" data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p></div>
+  <div class="ph pro" style="--c1:#ecd2ad;--c2:#a8703d;aspect-ratio:1;font-size:120px;border-radius:26px" role="img" aria-label="Sourdough">🍞</div>
+</div></section></div>
+
+<!-- 8 Gallery -->
+<div data-page="gallery" hidden><section><div class="wrap">
+  <h1 data-t="galH"></h1><p class="lead" data-t="galP"></p>
+  <div class="gal" id="gal"></div>
+</div></section></div>
+
+<!-- 9 FAQ -->
+<div data-page="faq" hidden><section><div class="wrap" style="max-width:820px">
+  <h1 data-t="faqH"></h1><div id="faqList"></div>
+</div></section></div>
+
+<!-- 10 Contact -->
+<div data-page="contact" hidden><section><div class="wrap two">
+  <div><h1 data-t="cH"></h1><p class="lead" data-t="cP"></p>
+    <h3 data-t="hoursH"></h3>
+    <ul class="hours"><li><span data-t="d1"></span><b data-t="t1"></b></li><li><span data-t="d2"></span><b data-t="t2"></b></li><li><span data-t="d3"></span><b data-t="t3"></b></li></ul>
+    <p><b>12, Jalan Contoh 3, Kuala Lumpur</b> <span class="muted" data-t="sample"></span></p>
+    <button class="btn wa" data-wa="hi" data-t="waBtn"></button></div>
+  <iframe class="map" style="height:420px" title="Map of Kuala Lumpur" loading="lazy" src="https://maps.google.com/maps?q=Kuala%20Lumpur&z=12&output=embed"></iframe>
+</div></section></div>
+</main>
+
+<footer class="site"><div class="wrap foot">
+  <div><h3>Roti Bloom Bakehouse</h3><p data-t="footP"></p></div>
+  <div><h3 data-t="fShop"></h3><a href="#menu" data-t="nMenu"></a><a href="#cakes" data-t="nCakes"></a><a href="#cny" data-t="nCny"></a></div>
+  <div><h3 data-t="fAbout"></h3><a href="#about" data-t="nAbout"></a><a href="#catering" data-t="nCater"></a><a href="#gallery" data-t="nGal"></a></div>
+  <div><h3 data-t="fHelp"></h3><a href="#faq" data-t="nFaq"></a><a href="#contact" data-t="nContact"></a></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/demo/shared.js"></script>
+<script>
+const T={
+en:{nHome:'Home',nMenu:'Shop',nOrder:'Basket',nCakes:'Custom cakes',nCny:'CNY 2027',nCater:'Catering',nAbout:'Our story',nGal:'Gallery',nFaq:'FAQ',nContact:'Visit us',
+h1a:'Baked at dawn.',h1b:'Gone by noon.',hP:'Hand-made pandan chiffon, burnt cheesecake and flaky egg tarts from our Kuala Lumpur kitchen. Fill your basket, pick a date, and send the order on WhatsApp in one tap.',shop:'Shop the menu',bookCake:'Book a custom cake',s1:'Order up to 7 days ahead',s2:'Pick-up or delivery in KL',s3:'Real butter, no shortcuts',
+favH:'Most loved this week',favP:'Add to your basket now and choose your pick-up time at the end.',
+how:[['1','Fill your basket','Tap + on anything you like.'],['2','Pick a date','Choose pick-up or delivery and the day you want it.'],['3','Send on WhatsApp','Your full order is typed out for you. We confirm within the hour.']],
+menuH:'Shop the menu',menuP:'Everything is baked the morning you collect it. Prices in Ringgit.',all:'All',cakes:'Cakes',pastries:'Pastries',bread:'Bread',cny:'Chinese New Year',addB:'Add',added:'Added to basket',
+oH:'Your basket',oP:'Check your order, choose when you want it, and send it to us on WhatsApp.',oEmpty:'Your basket is empty.',oMore:'+ Add more',oTotal:'Total',oHow:'Pick-up or delivery?',oPick:'Pick-up',oDel:'Delivery (RM 10, KL only)',oDate:'Date',oName:'Your name',oNote:'Notes (optional)',oSend:'Send order on WhatsApp',
+oMsg:(lines,tot,how,date,name,note)=>`Hi Roti Bloom, I'd like to order:\n${lines}\nTotal: ${tot}\n${how==='delivery'?'Delivery':'Pick-up'} on ${date||'(date)'}${name?'\nName: '+name:''}${note?'\nNotes: '+note:''}`,
+ckH:'Custom cakes for every celebration',ckP:'Birthdays, full moons, office parties. Choose a flavour and size, tell us the date, and we\'ll confirm the design with you on WhatsApp.',ckP2:'Please book at least 3 days ahead.',ckFlav:'Flavour',ckSize:'Size',ckDate:'Date needed',ckMsg:'Message on the cake',ckMsgP:'e.g. Happy 60th Birthday Mum',ckSend:'Book on WhatsApp',ckNote:'A 50% deposit confirms your booking. We send a payment QR once we agree on the design.',
+ckOut:(f,s,d,m)=>`Hi Roti Bloom, I'd like to book a custom cake.\nFlavour: ${f}\nSize: ${s}\nDate: ${d||'(date)'}${m?'\nMessage on cake: '+m:''}`,
+cnyH:'Chinese New Year 2027 collection',cnyP:'Our festive jars and gift boxes, made in small batches. Orders close 3 February 2027.',
+catH:'Catering & corporate orders',catP:'Breakfast boxes for meetings, dessert tables for events and gift boxes for clients, delivered across the Klang Valley.',cat:[['20+','pax per order','Tea-time boxes from RM 12 per person.'],['48 h','notice','We need two days to bake for a big group.'],['Logo','on the box','Add your company sticker for client gifts.']],catBtn:'Ask for a catering quote',catMsg:'Hi Roti Bloom, I would like a catering quote for an event.',
+abH:'Our story',ab1:'Roti Bloom began with one recipe: our grandmother\'s pandan chiffon, baked in a home kitchen for family and friends.',ab2:'Word spread, the orders grew, and in 2021 we opened our little bakehouse. We still bake everything the morning you collect it, with real butter, fresh pandan and gula melaka from Melaka.',ab3:'(Roti Bloom is a made-up bakery, written for this sample website. On Premium, we write your story for you after a short chat.)',
+galH:'Gallery',galP:'From the oven to your table.',
+faqH:'Questions we get a lot',faq:[['How far ahead should I order?','Up to 7 days ahead for the shop, and at least 3 days for custom cakes.'],['Do you deliver?','Yes, within Kuala Lumpur for RM 10. Larger catering orders are delivered across the Klang Valley.'],['How do I pay?','Once we confirm your order on WhatsApp, we send a payment QR. Pay at pick-up is fine for small orders.'],['Are your products halal?','We use no pork or lard. (Sample answer: a real shop would state its own certification.)']],
+cH:'Visit us',cP:'Come say hi, or send us a message.',hoursH:'Opening hours',d1:'Tue to Fri',t1:'8 AM to 6 PM',d2:'Sat & Sun',t2:'8 AM to 4 PM',d3:'Monday',t3:'Closed',sample:'(sample address)',waBtn:'WhatsApp us',hiMsg:'Hi Roti Bloom, I have a question.',
+footP:'A made-up bakery. Website by Hypeverse Marketing.',fShop:'Shop',fAbout:'About',fHelp:'Help'},
+zh:{nHome:'首页',nMenu:'在线选购',nOrder:'购物篮',nCakes:'订制蛋糕',nCny:'2027 新年',nCater:'餐饮外送',nAbout:'我们的故事',nGal:'图库',nFaq:'常见问题',nContact:'到店',
+h1a:'清晨出炉，',h1b:'中午卖完。',hP:'吉隆坡厨房手工制作的香兰戚风、巴斯克芝士蛋糕和酥皮蛋挞。放进购物篮、选好日期，一键用 WhatsApp 下单。',shop:'选购菜单',bookCake:'预订订制蛋糕',s1:'最早 7 天前预订',s2:'吉隆坡自取或外送',s3:'真牛油，不走捷径',
+favH:'本周最受欢迎',favP:'先放进购物篮，最后再选自取时间。',
+how:[['1','放进购物篮','喜欢什么就按 +。'],['2','选日期','选择自取或外送，以及想要的日子。'],['3','WhatsApp 发送','整张订单自动帮你写好，我们一小时内确认。']],
+menuH:'在线选购',menuP:'所有产品都在你取货当天早上烘焙。价格以令吉计算。',all:'全部',cakes:'蛋糕',pastries:'酥点',bread:'面包',cny:'新年系列',addB:'加入',added:'已加入购物篮',
+oH:'你的购物篮',oP:'确认订单、选好时间，然后用 WhatsApp 发给我们。',oEmpty:'购物篮是空的。',oMore:'+ 继续选购',oTotal:'总计',oHow:'自取还是外送？',oPick:'自取',oDel:'外送（RM 10，仅限吉隆坡）',oDate:'日期',oName:'你的名字',oNote:'备注（可选）',oSend:'用 WhatsApp 发送订单',
+oMsg:(lines,tot,how,date,name,note)=>`你好 Roti Bloom，我想订购：\n${lines}\n总计：${tot}\n${how==='delivery'?'外送':'自取'}日期：${date||'（日期）'}${name?'\n名字：'+name:''}${note?'\n备注：'+note:''}`,
+ckH:'为每个庆祝订制蛋糕',ckP:'生日、满月、公司聚会。选口味和尺寸、告诉我们日期，我们会在 WhatsApp 上和你确认设计。',ckP2:'请至少提前 3 天预订。',ckFlav:'口味',ckSize:'尺寸',ckDate:'需要的日期',ckMsg:'蛋糕上的字',ckMsgP:'例如：妈妈 60 岁生日快乐',ckSend:'用 WhatsApp 预订',ckNote:'付 50% 订金即确认预订。设计确认后，我们会发送付款 QR 码。',
+ckOut:(f,s,d,m)=>`你好 Roti Bloom，我想预订订制蛋糕。\n口味：${f}\n尺寸：${s}\n日期：${d||'（日期）'}${m?'\n蛋糕上的字：'+m:''}`,
+cnyH:'2027 新年系列',cnyP:'小批量制作的新年饼罐和礼盒。订单截止日期：2027 年 2 月 3 日。',
+catH:'餐饮与公司订单',catP:'会议早餐盒、活动甜品桌、送客户的礼盒，巴生谷范围内送货。',cat:[['20+','人份起','下午茶盒每人 RM 12 起。'],['48 小时','提前通知','大份量需要两天准备。'],['标志','印在盒上','送客户的礼盒可贴上公司贴纸。']],catBtn:'询问餐饮报价',catMsg:'你好 Roti Bloom，我想询问活动餐饮的报价。',
+abH:'我们的故事',ab1:'Roti Bloom 从一个食谱开始：外婆的香兰戚风蛋糕，在家里的厨房烤给亲友吃。',ab2:'口碑传开、订单越来越多，2021 年我们开了这家小小的面包坊。我们依然在你取货当天早上烘焙，用真牛油、新鲜香兰和马六甲椰糖。',ab3:'（Roti Bloom 是为这个示范网站虚构的面包店。选择 Premium，我们会在简短沟通后帮你写好你的故事。）',
+galH:'图库',galP:'从烤箱到你的餐桌。',
+faqH:'常见问题',faq:[['要提前多久订？','网店最早可提前 7 天，订制蛋糕至少提前 3 天。'],['有外送吗？','有，吉隆坡范围内 RM 10。大型餐饮订单可送到巴生谷各地。'],['怎么付款？','在 WhatsApp 确认订单后，我们会发送付款 QR 码。小订单也可以取货时付款。'],['产品是清真的吗？','我们不使用猪肉或猪油。（示范答案：真正的店家会写明自己的认证。）']],
+cH:'到店',cP:'欢迎来坐坐，或给我们留言。',hoursH:'营业时间',d1:'星期二至五',t1:'早上 8 点至下午 6 点',d2:'星期六、日',t2:'早上 8 点至下午 4 点',d3:'星期一',t3:'休息',sample:'（示范地址）',waBtn:'WhatsApp 联系我们',hiMsg:'你好 Roti Bloom，我有个问题。',
+footP:'虚构的面包店。网站由 Hypeverse Marketing 制作。',fShop:'选购',fAbout:'关于',fHelp:'帮助'},
+ms:{nHome:'Utama',nMenu:'Kedai',nOrder:'Bakul',nCakes:'Kek tempahan',nCny:'CNY 2027',nCater:'Katering',nAbout:'Kisah kami',nGal:'Galeri',nFaq:'Soalan lazim',nContact:'Lawati kami',
+h1a:'Dibakar waktu subuh.',h1b:'Habis sebelum tengah hari.',hP:'Kek chiffon pandan, kek keju bakar dan tart telur rangup dari dapur kami di Kuala Lumpur. Isi bakul, pilih tarikh, dan hantar pesanan melalui WhatsApp dengan sekali tekan.',shop:'Beli dari menu',bookCake:'Tempah kek khas',s1:'Pesan sehingga 7 hari awal',s2:'Ambil sendiri atau hantar di KL',s3:'Mentega asli, tiada jalan pintas',
+favH:'Paling digemari minggu ini',favP:'Masukkan ke bakul sekarang dan pilih masa ambil di hujung.',
+how:[['1','Isi bakul','Tekan + pada apa sahaja yang anda suka.'],['2','Pilih tarikh','Pilih ambil sendiri atau penghantaran dan harinya.'],['3','Hantar di WhatsApp','Pesanan penuh ditaip untuk anda. Kami sahkan dalam sejam.']],
+menuH:'Beli dari menu',menuP:'Semuanya dibakar pada pagi anda ambil. Harga dalam Ringgit.',all:'Semua',cakes:'Kek',pastries:'Pastri',bread:'Roti',cny:'Tahun Baru Cina',addB:'Tambah',added:'Ditambah ke bakul',
+oH:'Bakul anda',oP:'Semak pesanan, pilih bila anda mahu, dan hantar kepada kami di WhatsApp.',oEmpty:'Bakul anda kosong.',oMore:'+ Tambah lagi',oTotal:'Jumlah',oHow:'Ambil sendiri atau penghantaran?',oPick:'Ambil sendiri',oDel:'Penghantaran (RM 10, KL sahaja)',oDate:'Tarikh',oName:'Nama anda',oNote:'Nota (pilihan)',oSend:'Hantar pesanan di WhatsApp',
+oMsg:(lines,tot,how,date,name,note)=>`Hai Roti Bloom, saya mahu pesan:\n${lines}\nJumlah: ${tot}\n${how==='delivery'?'Penghantaran':'Ambil sendiri'} pada ${date||'(tarikh)'}${name?'\nNama: '+name:''}${note?'\nNota: '+note:''}`,
+ckH:'Kek khas untuk setiap sambutan',ckP:'Hari jadi, majlis cukur jambul, parti pejabat. Pilih perisa dan saiz, beritahu tarikh, dan kami sahkan reka bentuk dengan anda di WhatsApp.',ckP2:'Sila tempah sekurang-kurangnya 3 hari awal.',ckFlav:'Perisa',ckSize:'Saiz',ckDate:'Tarikh diperlukan',ckMsg:'Tulisan pada kek',ckMsgP:'cth. Selamat Hari Jadi ke-60 Mak',ckSend:'Tempah di WhatsApp',ckNote:'Deposit 50% mengesahkan tempahan. Kami hantar kod QR selepas reka bentuk dipersetujui.',
+ckOut:(f,s,d,m)=>`Hai Roti Bloom, saya mahu tempah kek khas.\nPerisa: ${f}\nSaiz: ${s}\nTarikh: ${d||'(tarikh)'}${m?'\nTulisan pada kek: '+m:''}`,
+cnyH:'Koleksi Tahun Baru Cina 2027',cnyP:'Balang dan kotak hadiah perayaan, dibuat dalam kuantiti kecil. Tempahan ditutup 3 Februari 2027.',
+catH:'Katering & tempahan korporat',catP:'Kotak sarapan untuk mesyuarat, meja pencuci mulut untuk majlis dan kotak hadiah untuk pelanggan, dihantar ke seluruh Lembah Klang.',cat:[['20+','pax setiap tempahan','Kotak minum petang dari RM 12 seorang.'],['48 jam','notis','Kami perlukan dua hari untuk kumpulan besar.'],['Logo','pada kotak','Tambah pelekat syarikat untuk hadiah pelanggan.']],catBtn:'Minta sebut harga katering',catMsg:'Hai Roti Bloom, saya mahu sebut harga katering untuk satu majlis.',
+abH:'Kisah kami',ab1:'Roti Bloom bermula dengan satu resipi: kek chiffon pandan nenek kami, dibakar di dapur rumah untuk keluarga dan kawan.',ab2:'Berita tersebar, tempahan bertambah, dan pada 2021 kami buka kedai roti kecil ini. Kami masih bakar semuanya pada pagi anda ambil, dengan mentega asli, pandan segar dan gula melaka dari Melaka.',ab3:'(Roti Bloom ialah kedai rekaan untuk laman contoh ini. Dengan Premium, kami tulis kisah anda selepas sesi berbual singkat.)',
+galH:'Galeri',galP:'Dari ketuhar ke meja anda.',
+faqH:'Soalan yang kerap ditanya',faq:[['Berapa awal saya perlu pesan?','Sehingga 7 hari awal untuk kedai, dan sekurang-kurangnya 3 hari untuk kek khas.'],['Ada penghantaran?','Ada, dalam Kuala Lumpur dengan RM 10. Tempahan katering besar dihantar ke seluruh Lembah Klang.'],['Bagaimana saya bayar?','Selepas kami sahkan pesanan di WhatsApp, kami hantar kod QR. Bayar semasa ambil boleh untuk pesanan kecil.'],['Adakah produk anda halal?','Kami tidak guna babi atau lemak babi. (Jawapan contoh: kedai sebenar akan nyatakan pensijilannya sendiri.)']],
+cH:'Lawati kami',cP:'Singgah atau hantar mesej kepada kami.',hoursH:'Waktu operasi',d1:'Sel hingga Jum',t1:'8 pagi hingga 6 petang',d2:'Sab & Ahad',t2:'8 pagi hingga 4 petang',d3:'Isnin',t3:'Tutup',sample:'(alamat contoh)',waBtn:'WhatsApp kami',hiMsg:'Hai Roti Bloom, saya ada soalan.',
+footP:'Kedai roti rekaan. Laman web oleh Hypeverse Marketing.',fShop:'Kedai',fAbout:'Tentang',fHelp:'Bantuan'}};
+if(!T[DEMO_L])DEMO_L='en';
+const CATS=['all','cakes','pastries','bread','cny'];let cat='all';const cart={};
+const P=id=>PRODUCTS.find(p=>p.id===id);
+function card(p){const t=T[DEMO_L],q=cart[p.id]||0;
+  return `<div class="card">${tile(p,1)}<h3>${p.n[DEMO_L]}</h3><p>${p.d[DEMO_L]}</p><div class="add"><span class="price">${rm(p.price)}</span>${q?`<span class="qty"><button data-dec="${p.id}" aria-label="−">−</button><b>${q}</b><button data-inc="${p.id}" aria-label="+">+</button></span>`:`<button class="btn small" data-inc="${p.id}">+ ${t.addB}</button>`}</div></div>`}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+P(id).price*q,0)}
+function draw(){
+  const t=T[DEMO_L];applyT(T);demoBar('premium');
+  document.getElementById('homeFavs').innerHTML=['ondeh','cheese','tart'].map(id=>card(P(id))).join('');
+  document.getElementById('howOrder').innerHTML=t.how.map(([n,h,p])=>`<div><div class="n">${n}</div><h3>${h}</h3><p class="muted" style="margin:0">${p}</p></div>`).join('');
+  document.getElementById('filters').innerHTML=CATS.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${t[c]}</button>`).join('');
+  document.getElementById('menuGrid').innerHTML=PRODUCTS.filter(p=>cat==='all'||p.cat===cat).map(card).join('');
+  document.getElementById('cnyGrid').innerHTML=PRODUCTS.filter(p=>p.cat==='cny').map(card).join('');
+  document.getElementById('ckTiles').innerHTML=['pandan','ondeh','cheese','bangkit'].map(id=>tile(P(id),1)).join('');
+  document.getElementById('ckFlav').innerHTML=['pandan','ondeh','cheese'].map(id=>`<option>${P(id).n[DEMO_L]}</option>`).join('');
+  document.getElementById('catFeat').innerHTML=t.cat.map(([n,h,p])=>`<div><div class="n">${n}</div><h3>${h}</h3><p class="muted" style="margin:0">${p}</p></div>`).join('');
+  document.getElementById('gal').innerHTML=PRODUCTS.map(p=>tile(p,1)).join('');
+  document.getElementById('faqList').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const ids=Object.keys(cart);
+  document.getElementById('olines').innerHTML=ids.length?ids.map(id=>`<div><span>${cart[id]} × ${P(id).n[DEMO_L]}</span><span>${rm(P(id).price*cart[id])}</span></div>`).join(''):`<p class="muted">${t.oEmpty}</p>`;
+  document.getElementById('ototal').textContent=rm(total()+(document.querySelector('[name=how]:checked')?.value==='delivery'&&ids.length?10:0));
+  document.getElementById('ccount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+let tt;const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400)};
+document.addEventListener('click',e=>{
+  const t=T[DEMO_L];
+  const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;draw();return}
+  const inc=e.target.closest('[data-inc]');if(inc){const id=inc.dataset.inc;const first=!cart[id];cart[id]=(cart[id]||0)+1;draw();if(first)toast(t.added);return}
+  const dec=e.target.closest('[data-dec]');if(dec){const id=dec.dataset.dec;if(--cart[id]<=0)delete cart[id];draw();return}
+  const w=e.target.closest('[data-wa]');if(w){demoWA('premium',w.dataset.wa==='cater'?t.catMsg:t.hiMsg);return}
+  const l=e.target.closest('.lang-sw button');if(l){DEMO_L=l.dataset.l;draw();return}
+  if(e.target.closest('.links a')){document.getElementById('links').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')}
+});
+document.getElementById('burger').addEventListener('click',e=>{const o=document.getElementById('links').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+document.getElementById('oform').addEventListener('change',draw);
+document.getElementById('oform').addEventListener('submit',e=>{e.preventDefault();const t=T[DEMO_L],f=new FormData(e.target),ids=Object.keys(cart);
+  if(!ids.length){toast(t.oEmpty);return}
+  const del=f.get('how')==='delivery',lines=ids.map(id=>`- ${cart[id]} × ${P(id).n[DEMO_L]} (${rm(P(id).price*cart[id])})`).join('\n')+(del?'\n- '+t.oDel:'');
+  demoWA('premium',t.oMsg(lines,rm(total()+(del?10:0)),f.get('how'),f.get('date'),f.get('name').trim(),f.get('note').trim()))});
+document.getElementById('ckform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);demoWA('premium',T[DEMO_L].ckOut(f.get('flav'),f.get('size'),f.get('date'),f.get('msg').trim()))});
+draw();router();
+const setBar=()=>document.documentElement.style.setProperty('--bar',document.querySelector('.demo-bar').offsetHeight+'px');setBar();addEventListener('resize',setBar);
+</script>
+</body>
+</html>
