@@ -1,9 +1,9 @@
 /* Shared helpers for the Roti Bloom sample sites. Roti Bloom is a made-up bakery. */
 const HV_WA='60182822471';
 const TIERS={
-  starter:{name:'Starter',price:'RM 1,200'},
-  growth:{name:'Growth',price:'RM 999 founding offer (normally RM 2,500)'},
-  premium:{name:'Premium',price:'RM 4,500'}
+  starter:{name:'Starter',price:'RM 499'},
+  growth:{name:'Growth',price:'RM 699 opening offer (normally RM 899)'},
+  premium:{name:'Premium',price:'RM 1,999'}
 };
 const BAR={
   en:{tag:'Sample website',txt:(n,p)=>`Roti Bloom is a made-up bakery. This is what the ${n} package (${p}) looks like.`,cmp:'Compare packages',get:'Get this for my shop',
@@ -13,8 +13,8 @@ const BAR={
   ms:{tag:'Laman contoh',txt:(n,p)=>`Roti Bloom ialah kedai roti rekaan. Inilah rupa pakej ${n} (${p}).`,cmp:'Banding pakej',get:'Saya mahu ini untuk kedai saya',
       waH:'Ini membuka WhatsApp',waP:'Di laman web sebenar anda, butang ini membuka WhatsApp ke kedai anda dengan mesej ini sudah ditaip:',close:'Tutup',want:'Saya mahu ini untuk perniagaan saya',waS:'Roti Bloom ialah kedai rekaan, jadi tiada apa yang dihantar.',hello:n=>`Hai Hypeverse, saya lihat demo pakej ${n} dan saya mahu laman web seperti ini untuk perniagaan saya.`}
 };
-const PRICE_ZH={starter:'RM 1,200',growth:'创始优惠 RM 999，原价 RM 2,500',premium:'RM 4,500'};
-const PRICE_MS={starter:'RM 1,200',growth:'tawaran pengasas RM 999, biasanya RM 2,500',premium:'RM 4,500'};
+const PRICE_ZH={starter:'RM 499',growth:'开业优惠 RM 699，原价 RM 899',premium:'RM 1,999'};
+const PRICE_MS={starter:'RM 499',growth:'tawaran pembukaan RM 699, biasanya RM 899',premium:'RM 1,999'};
 const hvWa=t=>'https://wa.me/'+HV_WA+'?text='+encodeURIComponent(t);
 const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
