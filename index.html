@@ -120,6 +120,8 @@ footer .brand{--kn:#0b0b0b}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2.5px solid #1fa85f;border-bottom:2.5px solid #1fa85f;transform:rotate(-45deg)}
 .plan .btn{margin-top:auto;justify-content:center}
+.demo-link{display:block;text-align:center;margin-top:12px;font-weight:600;font-size:15px}
+.demo-all{margin:22px 0 0;font-weight:600;font-size:17px}.demo-all a{text-decoration-color:#1fa85f;text-underline-offset:4px;text-decoration-thickness:2px}
 .care{margin-top:16px;border-radius:20px;background:var(--soft);padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
 .care .num{font-size:34px;font-weight:700;white-space:nowrap}
 .care p{margin:0;color:var(--muted);font-size:15px}
@@ -281,6 +283,7 @@ footer{background:var(--black);color:#cfcfcf;font-size:15px}
 <section class="band" id="pricing" style="background:var(--soft)"><div class="wrap">
   <h2 data-t="priceH"></h2><p class="lead" data-t="priceP"></p>
   <div class="plans" id="plans"></div>
+  <p class="demo-all"><a id="demoAll" href="/demo/" data-t="demoAll"></a></p>
   <div class="care"><span class="num">RM 99<small style="font-size:16px" data-t="perMo"></small></span><div><h3 data-t="careH"></h3><p data-t="careP"></p></div><a class="btn ghost" href="#quote" data-t="addIt"></a></div>
   <p class="pay" data-t="pay"></p>
 </div></section>
@@ -351,7 +354,7 @@ svcH:'Everything you need to get found',svcP:'Websites are our core, and we can 
 priceH:'Clear prices. No surprises.',priceP:'Pick a package, or tell us what you need and we\'ll quote it. Every website is mobile-first, fast and comes with a WhatsApp button.',
 perMo:'/month',careH:'Care Plan',careP:'Hosting, security updates, backups, a monthly check and up to 1 hour of small edits each month.',addIt:'Add to quote',
 pay:'Payment: 50% to start, 50% at launch. No online checkout: once you confirm your quote, we send you a payment QR on WhatsApp. Domain and hosting fees are charged at cost (about RM 100 to RM 300 a year).',
-recommended:'Most popular',choose:'Choose',
+recommended:'Most popular',choose:'Choose',demo:'See a sample site',demoAll:'See the difference: one bakery built with each package →',
 qH:'Get your quote in one minute',qP:'Tick what you need. The total updates as you go, and one tap sends it to us on WhatsApp. Not sure? Send it anyway and we\'ll talk it through.',
 qPkg:'1. Website package',qAdd:'2. Add-ons',qName:'Your name',qBiz:'Business name',qYour:'Your estimate',qTotal:'Total',qDeposit:'Deposit to start (50%):',qMonthly:'plus RM 99 / month Care Plan',
 qSend:'Send this quote on WhatsApp',qSmall:'Estimate only. We confirm the final price after a short chat. Or call 018-282 2471.',none:'Not sure yet, help me choose',
@@ -376,7 +379,7 @@ svcH:'让顾客找到你所需的一切',svcP:'网站是我们的核心，网站
 priceH:'价格清楚，没有隐藏收费。',priceP:'选择配套，或告诉我们你的需求，我们为你报价。所有网站都是手机优先、速度快，并附 WhatsApp 按钮。',
 perMo:'/月',careH:'维护配套',careP:'主机、安全更新、备份、每月检查，以及每月最多 1 小时的小修改。',addIt:'加入报价',
 pay:'付款方式：开工付 50%，上线付 50%。无需网上付款：确认报价后，我们会通过 WhatsApp 发送付款 QR 码。域名和主机费用按实际成本收取（每年约 RM 100 至 RM 300）。',
-recommended:'最受欢迎',choose:'选择',
+recommended:'最受欢迎',choose:'选择',demo:'看示范网站',demoAll:'看看差别：同一家面包店，用三个配套各做一次 →',
 qH:'一分钟获取报价',qP:'勾选你需要的项目，总价会即时更新，一键通过 WhatsApp 发给我们。不确定？先发过来，我们再详细讨论。',
 qPkg:'1. 网站配套',qAdd:'2. 附加服务',qName:'你的名字',qBiz:'公司名称',qYour:'你的估价',qTotal:'总计',qDeposit:'开工订金（50%）：',qMonthly:'另加每月 RM 99 维护配套',
 qSend:'通过 WhatsApp 发送报价',qSmall:'仅为估价，简单沟通后确认最终价格。也可致电 018-282 2471。',none:'还不确定，帮我选',
@@ -401,7 +404,7 @@ svcH:'Semua yang anda perlu untuk dikenali',svcP:'Laman web ialah teras kami, da
 priceH:'Harga jelas. Tiada kejutan.',priceP:'Pilih pakej, atau beritahu keperluan anda dan kami beri sebut harga. Setiap laman web mesra telefon, pantas dan ada butang WhatsApp.',
 perMo:'/bulan',careH:'Pelan Penjagaan',careP:'Hosting, kemas kini keselamatan, sandaran, semakan bulanan dan sehingga 1 jam suntingan kecil setiap bulan.',addIt:'Tambah ke sebut harga',
 pay:'Bayaran: 50% untuk mula, 50% semasa pelancaran. Tiada bayaran dalam talian: selepas anda sahkan sebut harga, kami hantar kod QR pembayaran melalui WhatsApp. Yuran domain dan hosting dikenakan pada kos sebenar (kira-kira RM 100 hingga RM 300 setahun).',
-recommended:'Paling popular',choose:'Pilih',
+recommended:'Paling popular',choose:'Pilih',demo:'Lihat laman contoh',demoAll:'Lihat bezanya: satu kedai roti dibina dengan setiap pakej →',
 qH:'Dapatkan sebut harga dalam seminit',qP:'Tandakan apa yang anda perlukan. Jumlah dikemas kini serta-merta, dan satu ketikan menghantarnya kepada kami di WhatsApp.',
 qPkg:'1. Pakej laman web',qAdd:'2. Tambahan',qName:'Nama anda',qBiz:'Nama perniagaan',qYour:'Anggaran anda',qTotal:'Jumlah',qDeposit:'Deposit untuk mula (50%):',qMonthly:'tambah RM 99 / bulan Pelan Penjagaan',
 qSend:'Hantar sebut harga di WhatsApp',qSmall:'Anggaran sahaja. Harga akhir disahkan selepas perbincangan ringkas. Atau hubungi 018-282 2471.',none:'Belum pasti, bantu saya pilih',
@@ -449,7 +452,8 @@ function render(){
   ['waHero','waEnd','waFoot'].forEach(id=>document.getElementById(id).href=wa(hello));
   document.getElementById('compare').innerHTML=COMPARE.map(([k,lo,hi,v])=>`<div class="row"><span>${t[k]}</span><div style="position:relative;height:18px"><div class="bar${k==='cUs'?' m':''}" style="position:absolute;left:${lo/250}%;width:${Math.max((hi-lo)/250,2.5)}%"></div></div><span class="v">${v}</span></div>`).join('');
   document.getElementById('svcs').innerHTML=SVC[L].map(([i,h,p,pr])=>`<div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[i]}</svg><h3>${h}</h3><p>${p}</p><span class="p">${pr}</span></div>`).join('');
-  document.getElementById('plans').innerHTML=PLANS.map(p=>{const [who,f]=PL[L][p.id];return `<div class="plan${p.best?' best':''}">${p.best?`<span class="badge">${t.recommended}</span>`:''}<h3>${p.name}</h3><div class="num">${RM(p.promo||p.price)}${p.promo?`<s class="was">${RM(p.price)}</s>`:''}</div>${p.promo?`<div style="font-weight:600;font-size:14px">${t.fLine}</div>`:''}<div class="who">${who}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.best?'':' ghost'}" href="#quote" data-pick="${p.id}">${t.choose} ${p.name}</a></div>`}).join('');
+  document.getElementById('demoAll').href='/demo/?lang='+L;
+  document.getElementById('plans').innerHTML=PLANS.map(p=>{const [who,f]=PL[L][p.id];return `<div class="plan${p.best?' best':''}">${p.best?`<span class="badge">${t.recommended}</span>`:''}<h3>${p.name}</h3><div class="num">${RM(p.promo||p.price)}${p.promo?`<s class="was">${RM(p.price)}</s>`:''}</div>${p.promo?`<div style="font-weight:600;font-size:14px">${t.fLine}</div>`:''}<div class="who">${who}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.best?'':' ghost'}" href="#quote" data-pick="${p.id}">${t.choose} ${p.name}</a><a class="demo-link" href="/demo/${p.id}/?lang=${L}">${t.demo} →</a></div>`}).join('');
   document.getElementById('qpk').innerHTML=[...PLANS,{id:'none',name:t.none,price:0}].map(p=>`<label class="opt"><input type="radio" name="pkg" value="${p.id}" ${sel.pkg===p.id?'checked':''}><span>${p.name}</span><b>${p.price?RM(p.promo||p.price):''}</b></label>`).join('');
   document.getElementById('qad').innerHTML=ADD.map(a=>`<label class="opt"><input type="checkbox" value="${a.id}" ${sel.add.has(a.id)?'checked':''}><span>${a.n[L]}</span><b>${a.monthly?'':'+'+RM(a.price)}</b></label>`).join('');
   document.getElementById('steps').innerHTML=STEPS[L].map(([h,p],i)=>`<div class="step"><div class="num">${i+1}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
