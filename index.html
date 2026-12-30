@@ -154,10 +154,18 @@ legend{font-weight:700;font-size:17px;margin-bottom:10px;font-family:"Space Grot
 .step .num{font-size:15px;font-weight:700;background:var(--mint);color:var(--black);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
 .step p{color:var(--muted);font-size:15px;margin-top:8px}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
-.mono{background:var(--mint);border-radius:24px;aspect-ratio:1/1;width:100%;max-width:380px;display:flex;align-items:center;justify-content:center}
-.mono svg{width:64%;height:auto;aspect-ratio:1/1;display:block}
-.mono-wrap{display:grid;gap:10px;justify-items:center}
-.mono-wrap p{font-size:14px;color:var(--muted);text-align:center;margin:0}
+.proof{position:relative;margin:0;background:#0b0b0b;border:1px solid #262626;color:#f2f2f2;border-radius:28px;padding:28px 28px 24px;width:100%;max-width:400px;justify-self:center;overflow:hidden;display:grid;gap:22px}
+.proof::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(184,245,208,.35),rgba(184,245,208,0) 70%)}
+.proof-k{position:relative;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.proof-ph{position:relative;width:62%;justify-self:center;border:6px solid #2a2a2a;border-radius:26px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.proof-ph img{display:block;width:100%;height:auto}
+.proof-tag{position:absolute;right:20px;top:42%;background:var(--mint);color:#0b0b0b;border-radius:50%;width:104px;height:104px;display:grid;place-content:center;text-align:center;transform:rotate(8deg);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.proof-tag small{font-size:12px;font-weight:600}
+.proof-tag b{font-size:22px;line-height:1.05;font-weight:800}
+.proof figcaption{position:relative;display:grid;gap:6px;border-top:1px solid #2a2a2a;padding-top:16px}
+.proof figcaption b{font-size:17px;line-height:1.35}
+.proof figcaption a{color:var(--mint);font-size:14px;text-decoration:none}
+.proof figcaption a:hover{text-decoration:underline}
 .story .lead{margin-top:14px}
 .story .sig{margin-top:18px;font-weight:700}
 .story #vals{margin-top:18px}
@@ -319,7 +327,12 @@ footer{background:var(--black);color:#cfcfcf;font-size:15px}
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
-  <div class="mono-wrap"><div class="mono"><svg style="color:#0b0b0b" aria-hidden="true"><use href="#hv"/></svg></div><p>Smart growth, real impact.</p></div>
+  <figure class="proof">
+    <span class="proof-k" data-t="pfK"></span>
+    <div class="proof-ph"><img src="/assets/work/mega-phone.jpg" width="390" height="725" loading="lazy" alt="Mega Auto Parts &amp; Solution website on a phone"></div>
+    <span class="proof-tag"><small data-t="pfFrom"></small><b>RM 499</b></span>
+    <figcaption><b data-t="pfC"></b><a href="https://megaautoparts.store" target="_blank" rel="noopener">megaautoparts.store ↗</a></figcaption>
+  </figure>
   <div class="story"><h2 data-t="abH"></h2><p class="lead" data-t="ab1"></p><p class="lead" data-t="ab2"></p><p class="lead" data-t="ab3"></p><p class="lead" data-t="ab4"></p><p class="lead" data-t="ab5"></p><p class="sig" data-t="abSig"></p><div id="vals"></div></div>
 </div></section>
 
@@ -364,6 +377,7 @@ qH:'Get your quote in one minute',qP:'Tick what you need. The total updates as y
 qPkg:'1. Website package',qAdd:'2. Add-ons',qName:'Your name',qBiz:'Business name',qYour:'Your estimate',qTotal:'Total',qDeposit:'Deposit to start (50%):',qMonthly:'plus RM 99 / month Care Plan',
 qSend:'Send this quote on WhatsApp',qSmall:'Estimate only. We confirm the final price after a short chat. Or call 018-282 2471.',none:'Not sure yet, help me choose',
 howH:'How it works',
+pfK:'Where it started',pfC:'My own shop\'s website. Built by me, used every day.',pfFrom:'From',
 abH:'I couldn\'t afford the website I needed. So I built it.',
 ab1:'I run a small truck parts business in KL. When I wanted a website for it, I asked around for prices, and I remember thinking: “How is a small shop supposed to pay this?”',
 ab2:'I\'m not a designer. But I didn\'t want to give up, so I learned and built it myself. Today my own shop runs on that website.',
@@ -393,6 +407,7 @@ qH:'一分钟获取报价',qP:'勾选你需要的项目，总价会即时更新�
 qPkg:'1. 网站配套',qAdd:'2. 附加服务',qName:'你的名字',qBiz:'公司名称',qYour:'你的估价',qTotal:'总计',qDeposit:'开工订金（50%）：',qMonthly:'另加每月 RM 99 维护配套',
 qSend:'通过 WhatsApp 发送报价',qSmall:'仅为估价，简单沟通后确认最终价格。也可致电 018-282 2471。',none:'还不确定，帮我选',
 howH:'合作流程',
+pfK:'一切的起点',pfC:'我自己店的网站。我亲手做的，每天都在用。',pfFrom:'起价',
 abH:'我负担不起自己需要的网站，所以我自己动手做了。',
 ab1:'我在吉隆坡经营一家小小的卡车零件生意。当我想为它做个网站时，我四处询价，还记得当时心想：“小店怎么付得起这个价钱？”',
 ab2:'我不是设计师，但我不想放弃，于是自己学、自己做。现在，我自己的店就靠这个网站在运作。',
@@ -422,6 +437,7 @@ qH:'Dapatkan sebut harga dalam seminit',qP:'Tandakan apa yang anda perlukan. Jum
 qPkg:'1. Pakej laman web',qAdd:'2. Tambahan',qName:'Nama anda',qBiz:'Nama perniagaan',qYour:'Anggaran anda',qTotal:'Jumlah',qDeposit:'Deposit untuk mula (50%):',qMonthly:'tambah RM 99 / bulan Pelan Penjagaan',
 qSend:'Hantar sebut harga di WhatsApp',qSmall:'Anggaran sahaja. Harga akhir disahkan selepas perbincangan ringkas. Atau hubungi 018-282 2471.',none:'Belum pasti, bantu saya pilih',
 howH:'Cara ia berfungsi',
+pfK:'Di sinilah bermula',pfC:'Laman web kedai saya sendiri. Saya bina sendiri, guna setiap hari.',pfFrom:'Dari',
 abH:'Saya tak mampu bayar laman web yang saya perlukan. Jadi saya bina sendiri.',
 ab1:'Saya mengusahakan perniagaan kecil alat ganti trak di KL. Bila saya mahu laman web untuknya, saya tanya harga di sana sini, dan saya masih ingat terfikir: “Macam mana kedai kecil nak bayar harga ini?”',
 ab2:'Saya bukan pereka. Tapi saya tak mahu berputus asa, jadi saya belajar dan bina sendiri. Hari ini kedai saya sendiri bergantung pada laman web itu.',
