@@ -52,6 +52,7 @@ tr.price td{font:700 18px "Space Grotesk",sans-serif}
 .tablewrap{overflow-x:auto}
 .cta{background:#0b0b0b;color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta h2{color:#fff}.cta p{color:#ccc;margin:0}
+.ind{display:flex;gap:36px;align-items:center;flex-wrap:wrap;border:2px solid var(--ink);border-radius:22px;padding:24px clamp(20px,4vw,40px);box-shadow:8px 8px 0 var(--mint)}.ind>div:last-child{flex:1 1 320px}
 footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:980px){.tiers{grid-template-columns:1fr}.tier{max-width:460px;margin:0 auto;width:100%}}
 </style>
@@ -69,6 +70,10 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   <p class="lead" data-t="lead"></p>
   <div class="tiers" id="tiers"></div>
 </div></section>
+<section style="padding-top:0"><div class="wrap"><div class="ind">
+  <div class="phone"><div class="screen"><iframe src="/demo/home-services/" title="Home services sample website preview" loading="lazy" tabindex="-1"></iframe></div></div>
+  <div><span class="note" data-t="indTag"></span><h2 data-t="indH"></h2><p class="lead" data-t="indP"></p><a class="btn" id="indBtn" href="/demo/home-services/" data-t="indBtn"></a></div>
+</div></div></section>
 <section style="background:var(--soft)"><div class="wrap">
   <h2 data-t="tH"></h2><p class="lead" data-t="tP"></p>
   <div class="tablewrap"><table><thead><tr><th></th><th>Starter</th><th>Growth</th><th>Premium</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -81,7 +86,7 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 <footer><div class="wrap">© 2026 Hypeverse Marketing (SA0631885-H). <span data-t="foot"></span></div></footer>
 <script>
 const T={
-en:{back:'← Back to prices',note:'Sample websites',h1:'One bakery, three packages. See the difference.',lead:'We built the same made-up bakery, Roti Bloom, three times: once for each package. Tap a phone to open the full sample site, then try the buttons.',
+en:{indTag:'New: home services',indH:'Aircond, plumbing, wiring or cleaning business?',indP:'See a sample Growth website made for home-service companies: price list, areas covered, reviews, and a booking form that sends straight to WhatsApp.',indBtn:'Open the home services sample',back:'← Back to prices',note:'Sample websites',h1:'One bakery, three packages. See the difference.',lead:'We built the same made-up bakery, Roti Bloom, three times: once for each package. Tap a phone to open the full sample site, then try the buttons.',
 open:'Open the sample',fLine:'Opening offer, first 10 clients',
 who:{starter:'Shops just getting online',growth:'Businesses ready to sell online',premium:'Brands that want the full package'},
 keys:{starter:['1 page with your best sellers, hours and map','WhatsApp button','English only'],growth:['5 pages: Home, Menu, About, Gallery, Contact','Full menu with categories and prices','English + 中文, contact form, Google profile'],premium:['10 pages, including custom cakes, CNY and catering','Shopping basket that sends the order on WhatsApp','English, 中文 and BM, copy written for you']},
@@ -90,7 +95,7 @@ rows:[['Price','RM 499','RM 699*','RM 1,999'],['Pages','1','Up to 5','Up to 10']
 star:'* Opening offer for our first 10 clients (normally RM 899).',
 cH:'Want one like this for your shop?',cP:'Tell us which package you like. We reply on WhatsApp the same day.',cBtn:'WhatsApp us',hello:'Hi Hypeverse, I looked at the package demos and I would like a website for my business.',
 foot:'Roti Bloom is a made-up bakery, used only to show our packages.'},
-zh:{back:'← 返回价格',note:'示范网站',h1:'同一家面包店，三个配套。看看有什么不同。',lead:'我们把同一家虚构的面包店 Roti Bloom 做了三次，每个配套各一次。点手机打开完整的示范网站，试试里面的按钮。',
+zh:{indTag:'新：家居服务',indH:'做冷气、水管、电工或清洁生意？',indP:'看看为家居服务公司做的 Growth 示范网站：价格表、服务地区、顾客评价，还有直接发到 WhatsApp 的预约表格。',indBtn:'打开家居服务示范网站',back:'← 返回价格',note:'示范网站',h1:'同一家面包店，三个配套。看看有什么不同。',lead:'我们把同一家虚构的面包店 Roti Bloom 做了三次，每个配套各一次。点手机打开完整的示范网站，试试里面的按钮。',
 open:'打开示范网站',fLine:'开业优惠，前 10 位客户',
 who:{starter:'刚开始上线的店铺',growth:'准备在网上卖货的生意',premium:'想要完整方案的品牌'},
 keys:{starter:['1 页：招牌产品、营业时间和地图','WhatsApp 按钮','仅英文'],growth:['5 页：首页、菜单、关于、图库、联系','完整菜单，含分类和价格','英文 + 中文、联系表格、Google 商家资料'],premium:['10 页，包括订制蛋糕、新年系列和餐饮','购物篮，用 WhatsApp 发送订单','英、中、马三语，文案我们帮你写']},
@@ -99,7 +104,7 @@ rows:[['价格','RM 499','RM 699*','RM 1,999'],['页数','1','最多 5','最多 
 star:'* 前 10 位客户的开业优惠（原价 RM 899）。',
 cH:'想为你的店做一个吗？',cP:'告诉我们你喜欢哪个配套，我们当天在 WhatsApp 回复。',cBtn:'WhatsApp 联系我们',hello:'你好 Hypeverse，我看了配套示范网站，想为我的生意做网站。',
 foot:'Roti Bloom 是虚构的面包店，只用来展示我们的配套。'},
-ms:{back:'← Kembali ke harga',note:'Laman web contoh',h1:'Satu kedai roti, tiga pakej. Lihat bezanya.',lead:'Kami bina kedai roti rekaan yang sama, Roti Bloom, tiga kali: sekali untuk setiap pakej. Tekan telefon untuk buka laman contoh penuh, kemudian cuba butangnya.',
+ms:{indTag:'Baru: servis rumah',indH:'Perniagaan aircond, paip, pendawaian atau cucian?',indP:'Lihat contoh laman web Growth untuk syarikat servis rumah: senarai harga, kawasan servis, ulasan, dan borang tempahan yang terus ke WhatsApp.',indBtn:'Buka contoh servis rumah',back:'← Kembali ke harga',note:'Laman web contoh',h1:'Satu kedai roti, tiga pakej. Lihat bezanya.',lead:'Kami bina kedai roti rekaan yang sama, Roti Bloom, tiga kali: sekali untuk setiap pakej. Tekan telefon untuk buka laman contoh penuh, kemudian cuba butangnya.',
 open:'Buka laman contoh',fLine:'Tawaran pembukaan, 10 pelanggan pertama',
 who:{starter:'Kedai yang baru mula dalam talian',growth:'Perniagaan yang sedia jual dalam talian',premium:'Jenama yang mahu pakej lengkap'},
 keys:{starter:['1 halaman dengan produk terlaris, waktu dan peta','Butang WhatsApp','Bahasa Inggeris sahaja'],growth:['5 halaman: Utama, Menu, Tentang, Galeri, Hubungi','Menu penuh dengan kategori dan harga','Inggeris + 中文, borang hubungan, profil Google'],premium:['10 halaman, termasuk kek khas, CNY dan katering','Bakul beli-belah yang hantar pesanan di WhatsApp','Inggeris, 中文 dan BM, kandungan kami tulis']},
@@ -118,6 +123,7 @@ function render(){
   if(!tiers.children.length)tiers.innerHTML=TIERS.map(x=>`<div class="tier${x.best?' best':''}" data-id="${x.id}"><h3>${x.name}</h3><div class="num">${x.price}${x.was?`<s>${x.was}</s>`:''}</div><div class="fl" style="font-weight:600;font-size:14px;min-height:1.4em"></div><div class="who"></div><a class="phone" href="/demo/${x.id}/?lang=${L}" aria-label="${x.name} sample website"><div class="screen"><iframe src="/demo/${x.id}/" title="${x.name} sample website preview" loading="lazy" tabindex="-1"></iframe></div></a><ul class="keys"></ul><a class="btn${x.best?'':' ghost'} open" href="/demo/${x.id}/?lang=${L}"></a></div>`).join('');
   TIERS.forEach(x=>{const el=tiers.querySelector(`[data-id=${x.id}]`);el.querySelector('.fl').textContent=x.best?t.fLine:'';el.querySelector('.who').textContent=t.who[x.id];el.querySelector('.keys').innerHTML=t.keys[x.id].map(k=>`<li>${k}</li>`).join('');el.querySelector('.open').textContent=`${t.open}: ${x.name}`;el.querySelectorAll('a').forEach(a=>a.href=`/demo/${x.id}/?lang=${L}`)});
   document.getElementById('rows').innerHTML=t.rows.map((r,i)=>`<tr${i===0?' class="price"':''}><td>${r[0]}</td>${r.slice(1).map(v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">–</td>':`<td>${v}</td>`).join('')}</tr>`).join('')+`<tr><td colspan="4" style="color:#666;font-size:14px;border:0">${t.star}</td></tr>`;
+  document.getElementById('indBtn').href='/demo/home-services/?lang='+L;
   document.getElementById('wa').href='https://wa.me/60182822471?text='+encodeURIComponent(t.hello);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;render()}));
